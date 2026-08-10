@@ -1,0 +1,29 @@
+# ── Web framework ──────────────────────────────────────────────
+fastapi>=0.111,<1.0
+uvicorn[standard]>=0.30,<1.0
+
+# ── Pydantic ───────────────────────────────────────────────────
+pydantic>=2.7,<3.0
+pydantic-settings>=2.3,<3.0
+python-dotenv>=1.0
+
+# ── Scraping engine ────────────────────────────────────────────
+# Catatan: setelah install, jalankan juga `scrapling install`
+# untuk mengunduh browser + system dependencies (wajib untuk StealthyFetcher).
+scrapling[fetchers]>=0.4,<1.0
+
+# ── HTTP client (dipakai endpoint /api/proxy-img untuk gambar chapter) ──
+httpx>=0.27,<1.0
+
+# ── Database SQL (arsitektur scrape → DB → API) ─────────────────
+sqlalchemy>=2.0
+# Driver PostgreSQL (dipakai Railway/Render Postgres). Bisa dihapus
+# kalau kamu hanya memakai SQLite/MySQL.
+psycopg2-binary>=2.9
+# Untuk MySQL/MariaDB (cPanel) tambahkan:
+# pymysql>=1.1
+# Untuk deploy cPanel via "Setup Python App" (passenger_wsgi.py):
+a2wsgi>=1.7
+
+# ── Caching (opsional: file cache tetap jalan tanpa ini) ───────
+redis>=5.0,<6.0

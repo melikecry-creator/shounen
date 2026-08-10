@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USDKAMU.MY.ID — Baca Manga &amp; Manhwa Sub Indonesia</title>
+<meta name="description" content="Baca manga, manhwa, dan manhua bahasa Indonesia. Update terbaru, pencarian, dan reader nyaman.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a855f7'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='800' font-family='Arial' text-anchor='middle' fill='%23fff'%3EU%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#/" aria-label="USDKAMU.MY.ID beranda">
+      <span class="logo-mark">U</span>
+      <span class="logo-text">USDKAMU.MY.<span class="txt-accent">ID</span></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+      <a href="#/" data-nav="beranda">Beranda</a>
+      <a href="#/?type=manhwa" data-type-link="manhwa">Manhwa</a>
+      <a href="#/?type=manhua" data-type-link="manhua">Manhua</a>
+      <a href="#/?type=manga" data-type-link="manga">Manga</a>
+      <a href="#/?type=novel" data-type-link="novel">Novel</a>
+    </nav>
+
+    <form class="search-form" id="searchForm" role="search">
+      <input id="searchInput" type="search" placeholder="Cari judul manga…" autocomplete="off" aria-label="Cari judul">
+      <button type="submit" aria-label="Cari">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+    </form>
+  </div>
+</header>
+
+<main id="app" class="app" tabindex="-1"></main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="logo logo--small" href="#/" aria-label="USDKAMU.MY.ID">
+      <span class="logo-mark">U</span>
+      <span class="logo-text">USDKAMU.MY.<span class="txt-accent">ID</span></span>
+    </a>
+    <p class="foot-note">Platform baca manga, manhwa, dan manhua sub Indonesia.<br>Untuk keperluan personal / pembelajaran. Hormati hak cipta &amp; ToS sumber.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

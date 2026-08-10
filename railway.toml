@@ -1,0 +1,15 @@
+# ═══════════════════════════════════════════════════════════════════════
+# Konfigurasi Railway — hanya BUILD. Start Command di-set manual per service
+# lewat dashboard Railway (lihat README-CLOUD.md):
+#   - Service API    : sh /app/start.sh        (membaca $PORT otomatis)
+#   - Service Worker : python worker.py --loop --fetch-images
+#
+# SENG AJA startCommand TIDAK ditulis di sini: kalau ditulis, Railway
+# menerapkannya ke service yang dibuat dari repo (termasuk worker), sehingga
+# worker ikut menjalankan uvicorn. Setiap service perlu perintahnya sendiri.
+# ═══════════════════════════════════════════════════════════════════════
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+

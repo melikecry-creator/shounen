@@ -1,0 +1,41 @@
+=============================================================
+ CARA UPLOAD KE GITHUB + DEPLOY RAILWAY — PROJECT KOMIKU
+=============================================================
+
+Folder ini berisi SEMUA file yang harus di-upload ke repo GitHub
+untuk deploy ke Railway. Semua perbaikan dari pengalaman sebelumnya
+SUDAH diterapkan di file-file ini (jangan ditimpa dengan versi lama):
+
+  ✅ Dockerfile       : base pyd4vinci/scrapling:0.4.12 + ENTRYPOINT [] +
+                        uv pip install ke /app/.venv (browser & scrapling
+                        sudah ada di image dasar)
+  ✅ start.sh         : /app/.venv/bin/uvicorn + $PORT
+  ✅ worker.sh        : /app/.venv/bin/python worker.py --loop --fetch-images
+  ✅ railway.toml     : HANYA build (tanpa startCommand) supaya worker tidak
+                        ikut menjalankan uvicorn
+  ✅ requirements-docker.txt : TANPA scrapling (sudah di image dasar)
+  ✅ .dockerignore / .gitignore : TIDAK membuang web/index.html (bukan *.html)
+  ✅ app/db.py        : fallback SQLite kalau DATABASE_URL salah (app tidak crash)
+
+LANGKAH UPLOAD:
+1. Buat repo GitHub kosong (mis. komiku-api) -> Add file -> Upload files.
+2. Drag folder "app" dan "web".
+3. Drag file-file root: Dockerfile, worker.py, railway.toml, render.yaml,
+   requirements.txt, requirements-docker.txt, passenger_wsgi.py,
+   start.sh, worker.sh, .env.example, .dockerignore, .gitignore.
+4. Commit changes.
+
+LANGKAH RAILWAY (PENTING — urutannya begini):
+1. Railway -> New Project -> Deploy from GitHub repo -> pilih repo.
+2. New -> Database -> PostgreSQL   (DATABASE_URL otomatis masuk)
+3. Service API (dari repo):
+     Settings -> Deploy -> Start Command:
+        sh /app/start.sh
+     Save -> Deployments -> Redeploy
+4. Service Worker (dari repo yang sama):
+     Settings -> Deploy -> Start Command:
+        /app/.venv/bin/python worker.py --loop --fetch-images
+     Save -> Deployments -> Redeploy
+5. Cek:  https://...up.railway.app/health  -> {"status":"ok"}
+
+JANGAN DI-UPLOAD: .env, .venv, .cache, data/, *.log, _*.py (test), _shot_*.png

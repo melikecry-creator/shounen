@@ -1,0 +1,45 @@
+# ═══════════════════════════════════════════════════════════════════════
+# Blueprint Render — deploy API + worker + database Postgres sekaligus.
+#
+# Cara pakai:
+#   1. Push repo ke GitHub.
+#   2. Render → New → Blueprint → pilih repo (render.yaml otomatis terdeteksi).
+#   3. Render membuat: web (API), worker (scraper), dan Postgres.
+#
+# ⚠️ Catatan: Postgres gratis di Render hanya bertahan 30 hari. Untuk
+#    pemakaian lama, ganti dengan Neon/Supabase Postgres gratis dan atur
+#    DATABASE_URL secara manual.
+# ═══════════════════════════════════════════════════════════════════════
+
+services:
+  - type: web
+    name: mangaku-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mangaku-db
+          property: connectionString
+      - key: CACHE_BACKEND
+        value: file
+
+  - type: worker
+    name: mangaku-worker
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    startCommand: python worker.py --loop --fetch-images
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mangaku-db
+          property: connectionString
+      - key: CACHE_BACKEND
+        value: file
+
+databases:
+  - name: mangaku-db
+    plan: free
